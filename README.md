@@ -90,7 +90,8 @@ credenciais de teste na tela de login.
 - Variáveis opcionais do build: `PUBLIC_SUPABASE_URL` e
   `PUBLIC_SUPABASE_ANON_KEY` em **Settings → Secrets and variables → Actions →
   Variables**. Sem elas o site publicado fica em modo demonstração.
-- URL prevista: `https://tchesites.github.io/demo-terra-viva-agro/`.
+- URL publicada: `https://tchesites.github.io/demo-terra-viva-agro/`
+  (primeiro deploy em 05/12/2026).
 - `astro.config.mjs` fixa `site` + `base`; todo link interno passa por
   `src/utils/url.js`.
 
