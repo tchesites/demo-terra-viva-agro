@@ -32,6 +32,9 @@ O script cria:
 
 O painel usa e-mail + senha; não é necessário login social.
 
+Guia detalhado, incluindo teste e remoção de acesso:
+[`criar-usuario-admin.md`](criar-usuario-admin.md).
+
 ## 4. Liberar o e-mail na lista de admins
 
 Volte ao **SQL Editor** e rode, trocando pelo e-mail do passo anterior:

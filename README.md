@@ -49,7 +49,7 @@ credenciais de teste na tela de login.
 - `src/lib/` — Supabase, modo demo, leitura pública e operações do painel.
 - `src/scripts/` — hidratação do catálogo e lógica do painel.
 - `supabase/schema.sql` e `supabase/seed.sql` — banco, RLS e produtos iniciais.
-- `docs/` — setup do Supabase, créditos das fotos e card do OG.
+- `docs/` — setup do Supabase, usuários do painel, créditos das fotos e card do OG.
 - `public/produtos/` — fotos em WebP.
 
 ## Decisões
@@ -77,6 +77,8 @@ credenciais de teste na tela de login.
 - Para usar o banco de verdade, siga
   [`docs/supabase-setup.md`](docs/supabase-setup.md). Depois do setup, o login
   passa a ser o usuário criado no Supabase e o aviso de demo desaparece.
+- Para criar ou remover um usuário do painel, siga
+  [`docs/criar-usuario-admin.md`](docs/criar-usuario-admin.md).
 
 > O painel é `noindex` e não aparece no menu do site. Ainda assim, qualquer
 > pessoa pode abrir a URL; quem protege os dados é o RLS + login.
