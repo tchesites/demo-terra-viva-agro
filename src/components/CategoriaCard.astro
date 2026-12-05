@@ -1,0 +1,127 @@
+---
+import { url } from '../utils/url.js';
+import Icone from './Icone.astro';
+
+const { categoria, quantidade } = Astro.props;
+---
+
+<a class={`categoria-card categoria-card--${categoria.tom}`} href={url(`/catalogo/?categoria=${categoria.slug}`)}>
+  <span class="categoria-card__icone">
+    <Icone nome={categoria.icone} tamanho={26} />
+  </span>
+  <span class="categoria-card__texto">
+    <strong>{categoria.nome}</strong>
+    <span>{categoria.resumo}</span>
+  </span>
+  <span class="categoria-card__meta">
+    <span>{quantidade} {quantidade === 1 ? 'produto' : 'produtos'}</span>
+    <Icone nome="seta" tamanho={18} classe="categoria-card__seta" />
+  </span>
+</a>
+
+<style>
+  .categoria-card {
+    --tom-fundo: rgba(30, 58, 43, 0.08);
+    --tom-icone: var(--verde);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 0.85rem 0.9rem;
+    padding: 1.25rem;
+    background: var(--creme-claro);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    min-height: 11rem;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .categoria-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--kraft-escuro);
+    box-shadow: var(--sombra);
+    background: var(--branco);
+  }
+
+  .categoria-card--terra {
+    --tom-fundo: rgba(180, 81, 47, 0.1);
+    --tom-icone: var(--terra);
+  }
+
+  .categoria-card--oliva {
+    --tom-fundo: rgba(92, 112, 56, 0.12);
+    --tom-icone: #5c7038;
+  }
+
+  .categoria-card--amarelo {
+    --tom-fundo: rgba(232, 180, 75, 0.18);
+    --tom-icone: #9a6c10;
+  }
+
+  .categoria-card--agua {
+    --tom-fundo: rgba(52, 105, 116, 0.1);
+    --tom-icone: #346974;
+  }
+
+  .categoria-card--marrom {
+    --tom-fundo: rgba(109, 80, 54, 0.1);
+    --tom-icone: #6d5036;
+  }
+
+  .categoria-card__icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--tom-fundo);
+    color: var(--tom-icone);
+    grid-row: span 1;
+  }
+
+  .categoria-card__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .categoria-card__texto strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--tinta);
+  }
+
+  .categoria-card__texto span {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--suave);
+  }
+
+  .categoria-card__meta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--borda);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--suave);
+  }
+
+  .categoria-card__seta {
+    color: var(--tom-icone);
+    transition: transform 0.2s ease;
+  }
+
+  .categoria-card:hover .categoria-card__seta {
+    transform: translateX(3px);
+  }
+</style>

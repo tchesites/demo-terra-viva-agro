@@ -1,0 +1,255 @@
+---
+import { categoriaPorSlug } from '../data/categorias.js';
+import { linkProduto } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+import Icone from './Icone.astro';
+
+const { produto, prioridade = false } = Astro.props;
+const categoria = categoriaPorSlug(produto.categoria);
+const preco = Number(produto.preco).toLocaleString('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+});
+const imagem = /^https?:\/\//.test(produto.imagem)
+  ? produto.imagem
+  : url(`/produtos/${produto.imagem}`);
+---
+
+<article
+  class="produto-card"
+  data-produto={produto.slug}
+  data-categoria={produto.categoria}
+  data-nome={produto.nome}
+  data-preco={produto.preco}
+  data-destaque={String(produto.destaque)}
+  data-disponivel={String(produto.disponivel)}
+  data-ordem={produto.ordem}
+>
+  <div class="produto-card__midia">
+    <img
+      src={imagem}
+      alt={`${produto.nome} — ${produto.marca}`}
+      width="800"
+      height="600"
+      loading={prioridade ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="produto-card__tag">{categoria?.nome ?? produto.categoria}</span>
+    {
+      !produto.disponivel && (
+        <span class="produto-card__aviso">Indisponível no momento</span>
+      )
+    }
+    {
+      produto.destaque && produto.disponivel && (
+        <span class="produto-card__destaque" title="Destaque da loja">
+          <Icone nome="estrela" tamanho={14} />
+        </span>
+      )
+    }
+  </div>
+
+  <div class="produto-card__corpo">
+    <p class="produto-card__marca">{produto.marca}</p>
+    <h3 class="produto-card__nome">{produto.nome}</h3>
+    <p class="produto-card__desc">{produto.descricao}</p>
+
+    <div class="produto-card__rodape">
+      <p class="produto-card__preco">
+        {preco}
+        <span>{produto.unidade}</span>
+      </p>
+      {
+        produto.disponivel ? (
+          <a
+            class="btn btn--solid btn--pequeno produto-card__btn"
+            href={linkProduto(produto.nome)}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Comprar ${produto.nome} pelo WhatsApp`}
+          >
+            <Icone nome="whatsapp" tamanho={17} />
+            Pedir
+          </a>
+        ) : (
+          <span class="produto-card__btn produto-card__btn--off">Indisponível</span>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style is:global>
+  .produto-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .produto-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--kraft-escuro);
+    box-shadow: var(--sombra);
+  }
+
+  .produto-card__midia {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--kraft);
+  }
+
+  .produto-card__midia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .produto-card:hover .produto-card__midia img {
+    transform: scale(1.035);
+  }
+
+  .produto-card__tag {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    padding: 0.34rem 0.55rem;
+    border-radius: 3px;
+    background: rgba(244, 237, 222, 0.94);
+    color: var(--verde);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    backdrop-filter: blur(6px);
+  }
+
+  .produto-card__destaque {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--amarelo);
+    color: var(--verde-escuro);
+    box-shadow: 0 2px 8px rgba(20, 40, 30, 0.25);
+  }
+
+  .produto-card__aviso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.9rem;
+    background: linear-gradient(transparent 45%, rgba(20, 40, 30, 0.82));
+    color: var(--creme);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .produto-card__corpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .produto-card__marca {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 0.35rem;
+  }
+
+  .produto-card__nome {
+    font-size: 1.16rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .produto-card__desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--suave);
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .produto-card__rodape {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--borda);
+  }
+
+  .produto-card__preco {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--verde);
+    max-width: none;
+  }
+
+  .produto-card__preco span {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--suave);
+  }
+
+  .produto-card__btn {
+    flex: none;
+  }
+
+  .produto-card__btn--off {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--creme);
+    border: 1px solid var(--borda);
+    color: var(--suave);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 23rem) {
+    .produto-card__rodape {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .produto-card__btn {
+      width: 100%;
+    }
+  }
+</style>

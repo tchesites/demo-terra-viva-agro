@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.secrets/
+.DS_Store
+Thumbs.db
+
+# Fotos originais (ficam só na máquina; as versões WebP vão em public/)
+assets/fotos-originais/

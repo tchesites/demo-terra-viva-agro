@@ -1,0 +1,181 @@
+<!doctype html>
+<!--
+  Card de preview da Terra Viva (og-image 1200×630).
+  Gere o PNG com: node og-render.mjs docs/og-card.html public/og-image.png
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --verde: #1e3a2b;
+    --verde-escuro: #14281e;
+    --creme: #f4edde;
+    --kraft: #e7d6b8;
+    --terra: #b4512f;
+    --amarelo: #e8b44b;
+    --tinta: #211e19;
+    --fonte-marca: Georgia, 'Times New Roman', serif;
+    --fonte-texto: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+
+  body {
+    background: var(--creme);
+    background-image:
+      linear-gradient(rgba(33, 30, 25, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33, 30, 25, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+    font-family: var(--fonte-texto);
+    color: var(--tinta);
+    position: relative;
+  }
+
+  .arco {
+    position: absolute;
+    top: -250px;
+    right: -170px;
+    width: 780px;
+    height: 780px;
+    border-radius: 50%;
+    background: var(--kraft);
+    opacity: 0.65;
+  }
+
+  .foto {
+    position: absolute;
+    right: 74px;
+    top: 76px;
+    width: 430px;
+    height: 478px;
+    background: #fffdf8;
+    padding: 14px;
+    border: 1px solid #d9cab0;
+    border-radius: 6px;
+    transform: rotate(2.2deg);
+    box-shadow: 0 30px 70px -34px rgba(20, 40, 30, 0.7);
+  }
+
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+
+  .selo {
+    position: absolute;
+    right: 112px;
+    bottom: 104px;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: var(--terra);
+    color: var(--creme);
+    border: 2px dashed rgba(244, 237, 222, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-9deg);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    z-index: 3;
+    box-shadow: 0 16px 36px -18px rgba(20, 40, 30, 0.75);
+  }
+
+  .selo strong {
+    display: block;
+    font-family: var(--fonte-marca);
+    font-size: 27px;
+    letter-spacing: 0;
+  }
+
+  .conteudo {
+    position: relative;
+    z-index: 1;
+    padding: 84px 0 0 88px;
+    max-width: 700px;
+  }
+
+  .lockup { display: flex; align-items: center; gap: 18px; margin-bottom: 42px; }
+  .logo { width: 76px; height: 76px; }
+  .marca { font-family: var(--fonte-marca); font-size: 58px; font-weight: 700; line-height: 0.95; letter-spacing: -2px; color: var(--verde); }
+  .marca small { display: block; margin-top: 9px; font-family: var(--fonte-texto); font-size: 13px; font-weight: 700; letter-spacing: 5px; color: var(--terra); }
+
+  .titulo {
+    font-family: var(--fonte-marca);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -2.4px;
+    color: var(--verde-escuro);
+    max-width: 640px;
+  }
+
+  .titulo em { color: var(--terra); font-weight: 600; }
+
+  .tagline {
+    margin-top: 24px;
+    font-size: 25px;
+    line-height: 1.4;
+    color: #5e5548;
+    max-width: 560px;
+  }
+
+  .rodape {
+    position: absolute;
+    left: 88px;
+    bottom: 62px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--verde);
+  }
+
+  .ponto { width: 11px; height: 11px; border-radius: 50%; background: var(--amarelo); }
+  .url { color: var(--verde); }
+  .filete { width: 42px; height: 2px; background: var(--kraft); }
+  .extra { color: #6d6457; font-weight: 500; font-size: 19px; }
+</style>
+</head>
+<body>
+  <div class="arco"></div>
+
+  <div class="conteudo">
+    <div class="lockup">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Terra Viva">
+        <rect width="64" height="64" rx="16" fill="#1e3a2b"/>
+        <path d="M32 49V31" stroke="#f4edde" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M32 34c-8.4 0-12.6-4.7-12.6-12.6 8.4 0 12.6 4.7 12.6 12.6Z" fill="#e8b44b"/>
+        <path d="M32 29c0-8.4 4.7-12.6 12.6-12.6 0 8.4-4.7 12.6-12.6 12.6Z" fill="#f4edde"/>
+        <path d="M21 50h22" stroke="#b4512f" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <div class="marca">Terra Viva<small>AGROPECUÁRIA</small></div>
+    </div>
+
+    <h1 class="titulo">Tudo pro campo,<br /><em>do plantio ao trato.</em></h1>
+    <p class="tagline">Ração, sementes, ferramentas e saúde animal em Montenegro/RS. Pedido pelo WhatsApp.</p>
+  </div>
+
+  <div class="foto">
+    <img src="../public/hero.webp" alt="" />
+  </div>
+
+  <div class="selo">Desde<strong>1998</strong>no campo</div>
+
+  <div class="rodape">
+    <span class="ponto"></span>
+    <span class="url">tchesites.github.io/demo-terra-viva-agro</span>
+    <span class="filete"></span>
+    <span class="extra">demo Tchê Sites</span>
+  </div>
+</body>
+</html>

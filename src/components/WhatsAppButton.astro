@@ -1,0 +1,22 @@
+---
+import { linkWhatsApp } from '../data/negocio.js';
+import Icone from './Icone.astro';
+
+const {
+  label = 'Falar no WhatsApp',
+  mensagem = 'Olá! Vim pelo site da Terra Viva e quero fazer um pedido.',
+  classe = 'btn btn--whats',
+  rotulo = null,
+} = Astro.props;
+---
+
+<a
+  class={classe}
+  href={linkWhatsApp(mensagem)}
+  target="_blank"
+  rel="noopener"
+  aria-label={rotulo ?? label}
+>
+  <Icone nome="whatsapp" />
+  <span>{label}</span>
+</a>

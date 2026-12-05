@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# O painel também tem meta noindex; isto cobre os dois caminhos.
+Disallow: /admin/
+Disallow: /demo-terra-viva-agro/admin/

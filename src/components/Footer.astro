@@ -1,0 +1,246 @@
+---
+import { negocio } from '../data/negocio.js';
+import { categorias } from '../data/categorias.js';
+import { url } from '../utils/url.js';
+import Icone from './Icone.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container rodape__grade">
+    <div class="rodape__marca">
+      <a class="rodape__logo" href={url('/')} aria-label={`${negocio.nomeCompleto} — início`}>
+        <span class="rodape__simbolo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <rect width="48" height="48" rx="12" fill="#f4edde"></rect>
+            <path d="M24 36V22" stroke="#1e3a2b" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M24 25c-6 0-9-3.5-9-9 6 0 9 3.5 9 9Z" fill="#b4512f"></path>
+            <path d="M24 21c0-6 3.5-9 9-9 0 6-3.5 9-9 9Z" fill="#e8b44b"></path>
+            <path d="M16 37h16" stroke="#1e3a2b" stroke-width="2.4" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>Terra Viva</strong>
+          <small>Agropecuária</small>
+        </span>
+      </a>
+      <p class="rodape__tagline">{negocio.tagline} Atendimento de balcão desde {negocio.desde}.</p>
+      <WhatsAppButton
+        label="Falar com a loja"
+        classe="btn btn--claro btn--pequeno rodape__cta"
+        mensagem="Olá! Vim pelo site da Terra Viva e quero falar com a loja."
+      />
+    </div>
+
+    <div class="rodape__coluna">
+      <h2>Catálogo</h2>
+      <ul>
+        {categorias.slice(0, 5).map((categoria) => (
+          <li><a href={url(`/catalogo/?categoria=${categoria.slug}`)}>{categoria.nome}</a></li>
+        ))}
+        <li><a href={url('/catalogo/')}>Ver tudo</a></li>
+      </ul>
+    </div>
+
+    <div class="rodape__coluna">
+      <h2>Atendimento</h2>
+      <ul class="rodape__contato">
+        <li>
+          <Icone nome="pin" tamanho={16} />
+          <span>{negocio.endereco}<br />{negocio.cidade} · CEP {negocio.cep}</span>
+        </li>
+        <li>
+          <Icone nome="telefone" tamanho={16} />
+          <a href={`tel:+${negocio.whatsappDigits}`}>{negocio.whatsappDisplay}</a>
+        </li>
+        <li>
+          <Icone nome="relogio" tamanho={16} />
+          <span>{negocio.horarios.map((h) => `${h.dias}: ${h.horas}`).join(' · ')}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rodape__coluna">
+      <h2>Na loja</h2>
+      <ul>
+        <li><a href={url('/#como-comprar')}>Como comprar</a></li>
+        <li><a href={url('/#a-loja')}>Sobre a Terra Viva</a></li>
+        <li><a href={negocio.mapaUrl} target="_blank" rel="noopener">Onde estamos</a></li>
+        <li><a href={`mailto:${negocio.email}`}>{negocio.email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container rodape__demo">
+    <p>
+      <span class="tag tag--kraft">Demo</span>
+      Site demonstrativo — marca, endereço e dados são fictícios. Feito pela
+      <a href="https://tchesites.com.br" target="_blank" rel="noopener">Tchê Sites</a>.
+    </p>
+  </div>
+
+  <div class="container rodape__base">
+    <p>© {ano} {negocio.nomeCompleto}. Todos os direitos reservados.</p>
+    <p>Preços e disponibilidade sujeitos a alteração.</p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--verde-escuro);
+    color: rgba(244, 237, 222, 0.78);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .rodape__grade {
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr 1.2fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .rodape__marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .rodape__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .rodape__simbolo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .rodape__logo strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--creme);
+    line-height: 1;
+  }
+
+  .rodape__logo small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--amarelo);
+  }
+
+  .rodape__tagline {
+    max-width: 30ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(244, 237, 222, 0.72);
+  }
+
+  :global(.rodape__cta) {
+    margin-top: 0.25rem;
+  }
+
+  .rodape__coluna h2 {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    margin-bottom: 1rem;
+  }
+
+  .rodape__coluna ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .rodape__coluna a {
+    transition: color 0.2s ease;
+  }
+
+  .rodape__coluna a:hover {
+    color: var(--amarelo);
+  }
+
+  .rodape__contato li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .rodape__contato :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--amarelo);
+  }
+
+  .rodape__demo {
+    padding-block: 1.1rem;
+    border-top: 1px solid rgba(244, 237, 222, 0.16);
+  }
+
+  .rodape__demo p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    max-width: none;
+    font-size: 0.78rem;
+    color: rgba(244, 237, 222, 0.7);
+  }
+
+  .rodape__demo a {
+    color: var(--creme);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .rodape__base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.1rem 1.6rem;
+    border-top: 1px solid rgba(244, 237, 222, 0.16);
+    font-size: 0.74rem;
+    color: rgba(244, 237, 222, 0.62);
+  }
+
+  .rodape__base p {
+    max-width: none;
+  }
+
+  @media (max-width: 62rem) {
+    .rodape__grade {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .rodape__grade {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .rodape__base {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+  }
+</style>

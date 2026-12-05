@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Foto do produto em breve">
+  <defs>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#d6bf98" stroke-width="1" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#e7d6b8"/>
+  <rect width="800" height="600" fill="url(#grade)"/>
+  <circle cx="400" cy="264" r="112" fill="#f4edde" opacity=".75"/>
+  <g transform="translate(400 264)">
+    <path d="M0 82V-2" stroke="#1e3a2b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 22c-35 0-52-19-52-52 35 0 52 19 52 52Z" fill="#b4512f"/>
+    <path d="M0 4c0-35 19-52 52-52 0 35-19 52-52 52Z" fill="#e8b44b"/>
+    <path d="M-46 86h92" stroke="#1e3a2b" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" fill="#1e3a2b">Foto em breve</text>
+  <text x="400" y="478" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="20" letter-spacing="4" fill="#6d6457">TERRA VIVA AGROPECUÁRIA</text>
+</svg>

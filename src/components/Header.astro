@@ -1,0 +1,321 @@
+---
+import { negocio } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+import Icone from './Icone.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const links = [
+  { href: url('/catalogo/'), label: 'Catálogo' },
+  { href: url('/#categorias'), label: 'Categorias' },
+  { href: url('/#como-comprar'), label: 'Como comprar' },
+  { href: url('/#a-loja'), label: 'A loja' },
+];
+---
+
+<div class="faixa">
+  <div class="container faixa__interior">
+    <p><Icone nome="caminhao" tamanho={15} /> {negocio.entrega}</p>
+    <p class="faixa__horario"><Icone nome="relogio" tamanho={15} /> Seg a sáb · 8h às 18h</p>
+  </div>
+</div>
+
+<header class="cabecalho" data-cabecalho>
+  <div class="container cabecalho__interior">
+    <a class="marca" href={url('/')} aria-label={`${negocio.nomeCompleto} — início`}>
+      <span class="marca__simbolo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <rect width="48" height="48" rx="12" fill="#1e3a2b"></rect>
+          <path d="M24 36V22" stroke="#f4edde" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M24 25c-6 0-9-3.5-9-9 6 0 9 3.5 9 9Z" fill="#e8b44b"></path>
+          <path d="M24 21c0-6 3.5-9 9-9 0 6-3.5 9-9 9Z" fill="#f4edde"></path>
+          <path d="M16 37h16" stroke="#b4512f" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <span class="marca__texto">
+        <strong>Terra Viva</strong>
+        <small>Agropecuária</small>
+      </span>
+    </a>
+
+    <nav class="navegacao" aria-label="Navegação principal">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="cabecalho__acoes">
+      <WhatsAppButton label="Pedir no WhatsApp" classe="btn btn--solid cabecalho__cta" />
+      <button
+        class="menu-botao"
+        type="button"
+        data-menu-botao
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        aria-label="Abrir menu"
+      >
+        <Icone nome="menu" tamanho={22} classe="menu-botao__abrir" />
+        <Icone nome="fechar" tamanho={22} classe="menu-botao__fechar" />
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-mobile" id="menu-mobile" data-menu hidden>
+    <nav class="menu-mobile__links" aria-label="Navegação mobile">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <WhatsAppButton
+      label="Pedir no WhatsApp"
+      classe="btn btn--whats btn--bloco"
+      mensagem="Olá! Vim pelo site da Terra Viva e quero fazer um pedido."
+    />
+    <div class="menu-mobile__contato">
+      <a href={`tel:+${negocio.whatsappDigits}`}><Icone nome="telefone" tamanho={16} /> {negocio.whatsappDisplay}</a>
+      <p><Icone nome="pin" tamanho={16} /> {negocio.endereco} — {negocio.cidade}</p>
+    </div>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector('[data-menu-botao]');
+  const menu = document.querySelector('[data-menu]');
+
+  if (botao && menu) {
+    const fechar = () => {
+      botao.setAttribute('aria-expanded', 'false');
+      botao.setAttribute('aria-label', 'Abrir menu');
+      menu.hidden = true;
+      document.body.classList.remove('menu-aberto');
+    };
+
+    botao.addEventListener('click', () => {
+      const abriu = botao.getAttribute('aria-expanded') !== 'true';
+      botao.setAttribute('aria-expanded', String(abriu));
+      botao.setAttribute('aria-label', abriu ? 'Fechar menu' : 'Abrir menu');
+      menu.hidden = !abriu;
+      document.body.classList.toggle('menu-aberto', abriu);
+    });
+
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', fechar));
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') fechar();
+    });
+  }
+</script>
+
+<style>
+  .faixa {
+    background: var(--verde-escuro);
+    color: rgba(244, 237, 222, 0.86);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .faixa__interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.35rem;
+  }
+
+  .faixa p {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    max-width: none;
+  }
+
+  .faixa :global(svg) {
+    color: var(--amarelo);
+  }
+
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 237, 222, 0.94);
+    border-bottom: 1px solid var(--borda);
+    backdrop-filter: blur(12px);
+  }
+
+  .cabecalho__interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.9rem;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: none;
+  }
+
+  .marca__simbolo {
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: none;
+  }
+
+  .marca__texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .marca__texto strong {
+    font-family: var(--font-display);
+    font-size: 1.34rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--verde);
+  }
+
+  .marca__texto small {
+    margin-top: 0.28rem;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+
+  .navegacao {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .navegacao a {
+    position: relative;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tinta);
+    padding-block: 0.4rem;
+  }
+
+  .navegacao a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--terra);
+    transition: width 0.22s ease;
+  }
+
+  .navegacao a:hover::after {
+    width: 100%;
+  }
+
+  .cabecalho__acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: none;
+  }
+
+  :global(.cabecalho__cta) {
+    min-height: 2.55rem;
+    padding-inline: 1rem;
+    font-size: 0.86rem;
+  }
+
+  .menu-botao {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--creme-claro);
+    color: var(--verde);
+  }
+
+  .menu-botao__fechar {
+    display: none;
+  }
+
+  .menu-botao[aria-expanded='true'] .menu-botao__abrir {
+    display: none;
+  }
+
+  .menu-botao[aria-expanded='true'] .menu-botao__fechar {
+    display: block;
+  }
+
+  .menu-mobile {
+    display: none;
+    border-top: 1px solid var(--borda);
+    background: var(--creme-claro);
+    padding: 1rem var(--gutter) 1.4rem;
+    box-shadow: var(--sombra);
+  }
+
+  .menu-mobile__links {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+
+  .menu-mobile__links a {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--borda);
+    font-weight: 600;
+  }
+
+  .menu-mobile__contato {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--suave);
+  }
+
+  .menu-mobile__contato a,
+  .menu-mobile__contato p {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin: 0;
+    max-width: none;
+  }
+
+  .menu-mobile__contato :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--terra);
+  }
+
+  @media (max-width: 62rem) {
+    .navegacao {
+      display: none;
+    }
+
+    .menu-botao {
+      display: inline-flex;
+    }
+
+    .menu-mobile:not([hidden]) {
+      display: block;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .faixa__horario {
+      display: none !important;
+    }
+
+    :global(.cabecalho__cta) {
+      display: none;
+    }
+
+    .cabecalho__interior {
+      min-height: 4.3rem;
+    }
+  }
+</style>

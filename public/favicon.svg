@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Terra Viva Agropecuária">
+  <rect width="64" height="64" rx="16" fill="#1e3a2b"/>
+  <path d="M32 49V31" stroke="#f4edde" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M32 34c-8.4 0-12.6-4.7-12.6-12.6 8.4 0 12.6 4.7 12.6 12.6Z" fill="#e8b44b"/>
+  <path d="M32 29c0-8.4 4.7-12.6 12.6-12.6 0 8.4-4.7 12.6-12.6 12.6Z" fill="#f4edde"/>
+  <path d="M21 50h22" stroke="#b4512f" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

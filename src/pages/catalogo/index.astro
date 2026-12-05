@@ -1,0 +1,566 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icone from '../../components/Icone.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import ProdutoCard from '../../components/ProdutoCard.astro';
+import { negocio } from '../../data/negocio.js';
+import { categorias } from '../../data/categorias.js';
+import { produtos } from '../../data/produtos.js';
+import { url } from '../../utils/url.js';
+
+const contar = (slug) => produtos.filter((produto) => produto.categoria === slug && produto.disponivel).length;
+---
+
+<BaseLayout
+  title="Catálogo"
+  description="Catálogo da Terra Viva: ração, sal mineral, sementes, mudas, ferramentas, saúde animal e jardim. Preço na etiqueta e pedido pelo WhatsApp."
+>
+  <section class="topo-catalogo">
+    <div class="container">
+      <nav class="migalhas" aria-label="Você está em">
+        <a href={url('/')}>Início</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Catálogo</span>
+      </nav>
+
+      <div class="topo-catalogo__grade">
+        <div>
+          <p class="eyebrow">Catálogo da loja</p>
+          <h1>O que o teu campo precisa, tá aqui.</h1>
+          <p class="lead">
+            Escolhe o produto, confere o preço e chama no WhatsApp. A gente separa
+            pra retirada no balcão ou combina a entrega em Montenegro e região.
+          </p>
+        </div>
+
+        <form class="busca-catalogo" data-form-busca action={url('/catalogo/')} method="get" role="search">
+          <label class="sr-only" for="busca-catalogo">Buscar no catálogo</label>
+          <Icone nome="busca" tamanho={20} classe="busca-catalogo__icone" />
+          <input
+            id="busca-catalogo"
+            name="q"
+            type="search"
+            placeholder="Buscar por nome, marca ou categoria"
+            autocomplete="off"
+          />
+          <button class="btn btn--solid" type="submit">Buscar</button>
+        </form>
+      </div>
+
+      <p class="topo-catalogo__nota">
+        <Icone nome="check" tamanho={16} />
+        Pedido direto no WhatsApp, sem cadastro e sem app.
+      </p>
+    </div>
+  </section>
+
+  <div class="filtros" data-filtros>
+    <div class="container filtros__interior">
+      <div class="chips" role="group" aria-label="Filtrar por categoria">
+        <button class="chip is-ativo" type="button" data-filtro="todos" aria-pressed="true">
+          Todos <span data-conta="todos">{produtos.filter((p) => p.disponivel).length}</span>
+        </button>
+        {
+          categorias.map((categoria) => (
+            <button class="chip" type="button" data-filtro={categoria.slug} aria-pressed="false">
+              {categoria.nome} <span data-conta={categoria.slug}>{contar(categoria.slug)}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <section class="section catalogo">
+    <div class="container">
+      <div class="catalogo__barra">
+        <p class="catalogo__contagem" data-contagem>{produtos.filter((p) => p.disponivel).length} produtos</p>
+        <p class="catalogo__status" data-status>
+          <span class="catalogo__ponto" aria-hidden="true"></span>
+          <span data-status-texto>Preços atualizados pela loja</span>
+        </p>
+        <div class="catalogo__ordenar">
+          <label for="ordenar">Ordenar</label>
+          <select id="ordenar" data-ordenar>
+            <option value="relevancia">Destaques primeiro</option>
+            <option value="preco-asc">Menor preço</option>
+            <option value="preco-desc">Maior preço</option>
+            <option value="nome">Nome de A a Z</option>
+          </select>
+        </div>
+        <button class="catalogo__limpar" type="button" data-limpar hidden>Limpar filtros</button>
+      </div>
+
+      <div class="produtos-grade produtos-grade--3" data-grade>
+        {produtos.filter((produto) => produto.disponivel).map((produto) => <ProdutoCard produto={produto} />)}
+      </div>
+
+      <div class="vazio" data-vazio hidden>
+        <span class="vazio__icone"><Icone nome="busca" tamanho={30} /></span>
+        <h2>Nenhum produto encontrado.</h2>
+        <p>Tenta outra palavra ou volta pra ver o catálogo inteiro.</p>
+        <button class="btn btn--solid" type="button" data-limpar-vazio>Ver todos os produtos</button>
+      </div>
+
+      <noscript>
+        <p class="catalogo__noscript">
+          Os filtros precisam de JavaScript. Todos os produtos estão listados acima,
+          com o link de pedido no WhatsApp.
+        </p>
+      </noscript>
+
+      <div class="catalogo__ajuda">
+        <div>
+          <p class="eyebrow">Não achou?</p>
+          <h2>A gente encomenda pra ti.</h2>
+          <p>
+            Manda o nome do produto ou uma foto da embalagem no WhatsApp. A loja
+            confirma o preço, o prazo e a melhor forma de entrega.
+          </p>
+        </div>
+        <WhatsAppButton
+          label="Chamar a loja"
+          classe="btn btn--whats"
+          mensagem="Olá! Vim pelo catálogo da Terra Viva e não encontrei um produto."
+        />
+      </div>
+
+      <p class="catalogo__obs">
+        {negocio.entrega} {negocio.pagamento} Preços e disponibilidade sujeitos a alteração.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/catalogo-page.js';
+  </script>
+</BaseLayout>
+
+<style>
+  .topo-catalogo {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(1.4rem, 3vw, 2.2rem) clamp(1.6rem, 3vw, 2.4rem);
+    background:
+      linear-gradient(rgba(33, 30, 25, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33, 30, 25, 0.03) 1px, transparent 1px),
+      var(--kraft);
+    background-size: 32px 32px, 32px 32px, auto;
+    border-bottom: 1px solid var(--kraft-escuro);
+  }
+
+  .topo-catalogo::after {
+    content: '';
+    position: absolute;
+    right: -7rem;
+    top: -10rem;
+    width: 26rem;
+    height: 26rem;
+    border: 1.5px dashed rgba(30, 58, 43, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .migalhas {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.6rem;
+    font-size: 0.78rem;
+    color: var(--suave);
+  }
+
+  .migalhas a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .topo-catalogo__grade {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+    gap: 2.5rem;
+    align-items: end;
+  }
+
+  .topo-catalogo h1 {
+    margin-top: 0.6rem;
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    max-width: 18ch;
+  }
+
+  .topo-catalogo .lead {
+    margin-top: 0.7rem;
+    max-width: 58ch;
+    color: #5e5548;
+    font-size: 1rem;
+  }
+
+  .busca-catalogo {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.35rem 0.35rem 0.85rem;
+    background: var(--branco);
+    border: 1px solid var(--kraft-escuro);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 18px 40px -26px rgba(33, 30, 25, 0.55);
+  }
+
+  .busca-catalogo__icone {
+    flex: none;
+    color: var(--terra);
+  }
+
+  .busca-catalogo input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.35rem;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-size: 0.9rem;
+  }
+
+  .busca-catalogo input::placeholder {
+    color: var(--suave);
+  }
+
+  .busca-catalogo .btn {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    flex: none;
+  }
+
+  .topo-catalogo__nota {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    font-size: 0.78rem;
+    color: #5e5548;
+  }
+
+  .topo-catalogo__nota :global(svg) {
+    color: var(--whats);
+  }
+
+  .filtros {
+    position: sticky;
+    top: 4.9rem;
+    z-index: 35;
+    background: rgba(251, 247, 238, 0.97);
+    border-bottom: 1px solid var(--borda);
+    backdrop-filter: blur(10px);
+  }
+
+  .filtros__interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding-block: 0.7rem;
+  }
+
+  .chips {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--verde);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .chip span {
+    min-width: 1.15rem;
+    padding: 0.05rem 0.28rem;
+    border-radius: 999px;
+    background: rgba(30, 58, 43, 0.08);
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .chip:hover {
+    border-color: var(--kraft-escuro);
+    background: var(--kraft);
+  }
+
+  .chip.is-ativo {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: var(--creme);
+  }
+
+  .chip.is-ativo span {
+    background: rgba(244, 237, 222, 0.2);
+  }
+
+  .catalogo__ordenar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    flex: none;
+  }
+
+  .catalogo__ordenar label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+
+  .catalogo__ordenar select {
+    padding: 0.42rem 0.6rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--creme-claro);
+    font-size: 0.8rem;
+    color: var(--tinta);
+    cursor: pointer;
+  }
+
+  .catalogo {
+    padding-top: 1.8rem;
+  }
+
+  .catalogo__barra {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.3rem;
+    font-size: 0.82rem;
+  }
+
+  .catalogo__contagem {
+    font-weight: 700;
+    color: var(--verde);
+    max-width: none;
+  }
+
+  .catalogo__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: none;
+    color: var(--suave);
+  }
+
+  .catalogo__status--erro {
+    color: var(--terra);
+  }
+
+  .catalogo__ponto {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--whats);
+  }
+
+  .catalogo__status--erro .catalogo__ponto {
+    background: var(--terra);
+  }
+
+  .catalogo__limpar {
+    margin-left: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--terra);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .produtos-grade--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.6rem;
+    padding: 3.5rem 1rem;
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius);
+    background: var(--creme-claro);
+  }
+
+  .vazio__icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    margin-bottom: 0.4rem;
+    border-radius: 50%;
+    background: var(--kraft);
+    color: var(--verde);
+  }
+
+  .vazio h2 {
+    font-size: 1.5rem;
+  }
+
+  .vazio p {
+    color: var(--suave);
+    font-size: 0.9rem;
+  }
+
+  .vazio .btn {
+    margin-top: 0.7rem;
+  }
+
+  .catalogo__noscript {
+    margin-top: 1.2rem;
+    padding: 0.8rem 1rem;
+    background: var(--kraft);
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+  }
+
+  .catalogo__ajuda {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    background: var(--kraft);
+    border: 1px solid var(--kraft-escuro);
+    border-radius: var(--radius);
+  }
+
+  .catalogo__ajuda h2 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+  }
+
+  .catalogo__ajuda p {
+    margin-top: 0.45rem;
+    max-width: 58ch;
+    font-size: 0.88rem;
+    color: #5e5548;
+  }
+
+  .catalogo__ajuda .btn {
+    flex: none;
+  }
+
+  .catalogo__obs {
+    margin-top: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--suave);
+  }
+
+  @media (max-width: 62rem) {
+    .topo-catalogo__grade {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+
+    .busca-catalogo {
+      max-width: 34rem;
+    }
+
+    .produtos-grade--3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .chips {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .filtros {
+      top: 4.3rem;
+    }
+
+    .filtros__interior {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+    }
+
+    .catalogo__ordenar {
+      margin-left: 0;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .catalogo__barra {
+      gap: 0.45rem 0.9rem;
+    }
+
+    .catalogo__limpar {
+      margin-left: 0;
+    }
+
+    .catalogo__ajuda {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .produtos-grade--3 {
+      grid-template-columns: 1fr;
+    }
+
+    .busca-catalogo {
+      flex-wrap: wrap;
+      padding: 0.5rem;
+    }
+
+    .busca-catalogo input {
+      width: calc(100% - 2.4rem);
+    }
+
+    .busca-catalogo .btn {
+      width: 100%;
+    }
+  }
+</style>

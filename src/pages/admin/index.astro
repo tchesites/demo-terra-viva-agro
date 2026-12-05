@@ -1,0 +1,394 @@
+---
+import '../../styles/global.css';
+import '../../styles/admin.css';
+import Icone from '../../components/Icone.astro';
+import { negocio, linkWhatsApp } from '../../data/negocio.js';
+import { categorias } from '../../data/categorias.js';
+import { modoDemo } from '../../lib/config.js';
+import { url } from '../../utils/url.js';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1e3a2b" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;1,600&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Painel da loja · {negocio.nomeCompleto}</title>
+  </head>
+  <body class="adm-corpo">
+    <!-- Carregando / checando sessão -->
+    <div class="adm-carregando" data-view="carregando">
+      <div class="adm-carregando__marca">
+        <span class="adm-marca__simbolo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <rect width="48" height="48" rx="12" fill="#1e3a2b"></rect>
+            <path d="M24 36V22" stroke="#f4edde" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M24 25c-6 0-9-3.5-9-9 6 0 9 3.5 9 9Z" fill="#e8b44b"></path>
+            <path d="M24 21c0-6 3.5-9 9-9 0 6-3.5 9-9 9Z" fill="#f4edde"></path>
+            <path d="M16 37h16" stroke="#b4512f" stroke-width="2.4" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        Terra Viva
+      </div>
+      <span class="adm-spinner" aria-hidden="true"></span>
+      <p>Abrindo o painel…</p>
+    </div>
+
+    <!-- Login -->
+    <section class="adm-login" data-view="login" hidden>
+      <aside class="adm-login__lado">
+        <a class="adm-marca" href={url('/')} aria-label={`${negocio.nomeCompleto} — site`}>
+          <span class="adm-marca__simbolo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <rect width="48" height="48" rx="12" fill="#f4edde"></rect>
+              <path d="M24 36V22" stroke="#1e3a2b" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M24 25c-6 0-9-3.5-9-9 6 0 9 3.5 9 9Z" fill="#b4512f"></path>
+              <path d="M24 21c0-6 3.5-9 9-9 0 6-3.5 9-9 9Z" fill="#e8b44b"></path>
+              <path d="M16 37h16" stroke="#1e3a2b" stroke-width="2.4" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="adm-marca__texto">
+            <strong>Terra Viva</strong>
+            <small>Painel da loja</small>
+          </span>
+        </a>
+
+        <div class="adm-login__frase">
+          <p class="eyebrow">Área da loja</p>
+          <h1>Teu catálogo,<br />nas tuas mãos.</h1>
+          <p>
+            Atualize preço, foto e disponibilidade sem depender de ninguém.
+            O site muda na hora.
+          </p>
+        </div>
+
+        <figure class="adm-login__foto">
+          <img src={url('/loja.webp')} alt="Armazém da Terra Viva" width="1200" height="900" />
+        </figure>
+
+        <p class="adm-login__pe">{negocio.nomeCompleto} · {negocio.cidade}</p>
+      </aside>
+
+      <div class="adm-login__painel">
+        <form class="adm-form-login" data-form-login novalidate>
+          <div class="adm-form-login__topo">
+            <span class="tag tag--kraft">Acesso restrito</span>
+            <a href={url('/')}>
+              Voltar pro site
+              <Icone nome="seta" tamanho={14} />
+            </a>
+          </div>
+
+          <h2>Entrar no painel</h2>
+          <p>Use o e-mail e a senha cadastrados para administrar o catálogo.</p>
+
+          <div class="adm-campo">
+            <label for="login-email">E-mail</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              placeholder="voce@exemplo.com.br"
+              required
+            />
+          </div>
+
+          <div class="adm-campo">
+            <label for="login-senha">Senha</label>
+            <input
+              id="login-senha"
+              name="senha"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Sua senha"
+              required
+            />
+          </div>
+
+          <p class="adm-erro" data-login-erro hidden></p>
+
+          <button class="btn btn--solid btn--bloco" type="submit" data-login-botao>
+            Entrar
+            <Icone nome="seta" tamanho={17} />
+          </button>
+
+          {
+            modoDemo && (
+              <div class="adm-demo" data-demo-aviso>
+                <strong>Modo demonstração.</strong> Entre com{' '}
+                <code>demo@terravivaagro.com.br</code> e senha <code>campo123</code>.
+                As alterações ficam salvas só neste navegador — sem banco de dados.
+                <button type="button" class="adm-demo__acao" data-preencher-demo>
+                  Preencher os dados do demo
+                </button>
+              </div>
+            )
+          }
+
+          <noscript>
+            <p class="adm-erro">O painel precisa de JavaScript habilitado.</p>
+          </noscript>
+
+          <p class="adm-login__ajuda">
+            Esqueceu a senha?
+            <a
+              href={linkWhatsApp('Olá! Preciso de ajuda para acessar o painel da Terra Viva.')}
+              target="_blank"
+              rel="noopener">Fale com a Tchê Sites</a
+            >.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Painel -->
+    <section class="adm-painel" data-view="painel" hidden>
+      <header class="adm-topo">
+        <div class="adm-topo__interior">
+          <a class="adm-marca" href={url('/admin/')} aria-label="Painel da Terra Viva">
+            <span class="adm-marca__simbolo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img">
+                <rect width="48" height="48" rx="12" fill="#f4edde"></rect>
+                <path d="M24 36V22" stroke="#1e3a2b" stroke-width="2.4" stroke-linecap="round"></path>
+                <path d="M24 25c-6 0-9-3.5-9-9 6 0 9 3.5 9 9Z" fill="#b4512f"></path>
+                <path d="M24 21c0-6 3.5-9 9-9 0 6-3.5 9-9 9Z" fill="#e8b44b"></path>
+                <path d="M16 37h16" stroke="#1e3a2b" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="adm-marca__texto">
+              <strong>Terra Viva</strong>
+              <small>Painel da loja</small>
+            </span>
+          </a>
+
+          <div class="adm-topo__acoes">
+            <a class="adm-topo__link" href={url('/')} target="_blank" rel="noopener">
+              Ver site
+              <Icone nome="seta" tamanho={14} />
+            </a>
+            <span class="adm-topo__usuario" data-usuario></span>
+            <button class="btn btn--outline btn--pequeno" type="button" data-sair>
+              <Icone nome="sair" tamanho={16} />
+              <span>Sair</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="adm-conteudo">
+        <div class="adm-cabecalho">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h1>Produtos da loja</h1>
+            <p data-resumo>Carregando produtos…</p>
+          </div>
+          <button class="btn btn--terra" type="button" data-abrir-form>
+            <Icone nome="mais" tamanho={18} />
+            Novo produto
+          </button>
+        </div>
+
+        {
+          modoDemo && (
+            <div class="adm-demo-banner" data-demo-banner>
+              <p>
+                <strong>Modo demonstração.</strong> Os produtos ficam no localStorage
+                deste navegador; o site público não vê essas alterações. Configure o
+                Supabase para compartilhar os dados.
+              </p>
+              <button type="button" data-resetar-demo>Resetar dados do demo</button>
+            </div>
+          )
+        }
+
+        <div class="adm-ferramentas">
+          <div class="adm-busca">
+            <Icone nome="busca" tamanho={18} />
+            <label class="sr-only" for="admin-busca">Buscar produto</label>
+            <input id="admin-busca" type="search" placeholder="Buscar por nome ou marca" data-busca />
+          </div>
+
+          <label class="sr-only" for="admin-categoria">Filtrar por categoria</label>
+          <select id="admin-categoria" data-filtro-categoria>
+            <option value="todos">Todas as categorias</option>
+            {categorias.map((categoria) => <option value={categoria.slug}>{categoria.nome}</option>)}
+          </select>
+
+          <button class="adm-atualizar" type="button" data-atualizar>
+            <Icone nome="atualizar" tamanho={16} />
+            Atualizar
+          </button>
+        </div>
+
+        <div class="adm-tabela" data-tabela hidden>
+          <div class="adm-tabela__cabecalho">
+            <span>Produto</span>
+            <span>Categoria</span>
+            <span class="adm-th-preco">Preço</span>
+            <span>Status</span>
+            <span>Ações</span>
+          </div>
+          <div data-linhas></div>
+        </div>
+
+        <div class="adm-vazio" data-vazio hidden>
+          <span class="tag tag--kraft">Catálogo</span>
+          <h3>Nenhum produto por aqui.</h3>
+          <p>Cadastre o primeiro produto ou ajuste a busca e o filtro.</p>
+          <button class="btn btn--solid btn--pequeno" type="button" data-abrir-form>
+            <Icone nome="mais" tamanho={16} />
+            Cadastrar produto
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- Modal de produto -->
+    <dialog class="adm-modal" data-modal>
+      <form class="adm-modal__caixa" data-form-produto novalidate>
+        <header class="adm-modal__topo">
+          <div>
+            <p class="eyebrow">Produto</p>
+            <h2 data-modal-titulo>Novo produto</h2>
+          </div>
+          <button class="adm-modal__fechar" type="button" data-fechar-form aria-label="Fechar">
+            <Icone nome="fechar" tamanho={18} />
+          </button>
+        </header>
+
+        <div class="adm-modal__corpo">
+          <input type="hidden" name="id" data-id />
+
+          <div class="adm-campo adm-campo--full">
+            <label for="produto-nome">Nome do produto *</label>
+            <input
+              id="produto-nome"
+              name="nome"
+              type="text"
+              maxlength="80"
+              placeholder="Ex.: Ração Equina Premium"
+              required
+            />
+          </div>
+
+          <div class="adm-campo">
+            <label for="produto-marca">Marca / linha</label>
+            <input
+              id="produto-marca"
+              name="marca"
+              type="text"
+              maxlength="40"
+              placeholder="Ex.: Campo Forte"
+            />
+          </div>
+
+          <div class="adm-campo">
+            <label for="produto-categoria">Categoria *</label>
+            <select id="produto-categoria" name="categoria" required>
+              {categorias.map((categoria) => <option value={categoria.slug}>{categoria.nome}</option>)}
+            </select>
+          </div>
+
+          <div class="adm-campo">
+            <label for="produto-preco">Preço *</label>
+            <div class="adm-moeda">
+              <span>R$</span>
+              <input
+                id="produto-preco"
+                name="preco"
+                type="text"
+                inputmode="decimal"
+                placeholder="0,00"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="adm-campo">
+            <label for="produto-unidade">Unidade</label>
+            <input
+              id="produto-unidade"
+              name="unidade"
+              type="text"
+              maxlength="30"
+              placeholder="Ex.: Saco 25 kg"
+            />
+          </div>
+
+          <div class="adm-campo adm-campo--full">
+            <label for="produto-descricao">Descrição</label>
+            <textarea
+              id="produto-descricao"
+              name="descricao"
+              rows="3"
+              maxlength="220"
+              placeholder="O que o cliente precisa saber sobre o produto."
+            ></textarea>
+          </div>
+
+          <div class="adm-campo adm-campo--full">
+            <label>Foto do produto</label>
+            <div class="adm-upload">
+              <div class="adm-upload__previa" data-previa>
+                <Icone nome="etiqueta" tamanho={22} />
+                <span>Sem foto</span>
+              </div>
+              <div class="adm-upload__acoes">
+                <label class="btn btn--outline btn--pequeno" for="produto-imagem">
+                  <Icone nome="upload" tamanho={15} />
+                  Escolher imagem
+                </label>
+                <input
+                  id="produto-imagem"
+                  name="imagem"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                  data-imagem
+                />
+                <button class="adm-upload__remover" type="button" data-remover-imagem hidden>
+                  Remover foto
+                </button>
+                <p>JPG, PNG ou WebP, até 5 MB. A foto aparece no card do catálogo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-checks">
+            <label class="adm-check">
+              <input type="checkbox" name="disponivel" checked />
+              <span>Disponível no catálogo</span>
+            </label>
+            <label class="adm-check">
+              <input type="checkbox" name="destaque" />
+              <span>Mostrar nos destaques</span>
+            </label>
+          </div>
+
+          <p class="adm-erro adm-campo--full" data-form-erro hidden></p>
+        </div>
+
+        <footer class="adm-modal__rodape">
+          <button class="btn btn--outline" type="button" data-fechar-form>Cancelar</button>
+          <button class="btn btn--solid" type="submit" data-salvar>Salvar produto</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="adm-toast" data-toast hidden role="status" aria-live="polite"></div>
+
+    <script>
+      import '../../scripts/admin.js';
+    </script>
+  </body>
+</html>
